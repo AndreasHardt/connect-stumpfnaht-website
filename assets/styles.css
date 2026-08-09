@@ -589,6 +589,123 @@ button.primary,button.secondary { padding:9px 14px; }
   }
 }
 
+/* Mobile Feinanpassung: kompakte Schalter und platzsparende Auswertung */
+@media (max-width:620px) {
+  html[data-app-target="stumpfnaht"] .compact-general-field,
+  html[data-app-target="stumpfnaht"] .norm-comparison {
+    padding:7px 9px;
+  }
+  html[data-app-target="stumpfnaht"] .compact-general-field legend,
+  html[data-app-target="stumpfnaht"] .norm-comparison legend {
+    font-size:.76rem;
+  }
+  html[data-app-target="stumpfnaht"] .switch-row {
+    display:grid;
+    grid-template-columns:34px minmax(0,1fr);
+    align-items:center;
+    gap:7px;
+    min-height:36px;
+    padding:4px 6px;
+    border:1px solid rgba(36,107,153,.22);
+    border-radius:8px;
+    background:rgba(255,255,255,.66);
+    font-size:.78rem;
+    line-height:1.2;
+  }
+  html[data-app-target="stumpfnaht"] .switch-row + .switch-row { margin-top:4px; }
+  html[data-app-target="stumpfnaht"] .switch-row input { width:34px; height:20px; }
+  html[data-app-target="stumpfnaht"] .switch-row input:after { width:14px; height:14px; }
+  html[data-app-target="stumpfnaht"] .switch-row input:checked:after { transform:translateX(14px); }
+  html[data-app-target="stumpfnaht"] .norm-comparison { margin-bottom:7px; }
+  html[data-app-target="stumpfnaht"] .norm-comparison > small {
+    margin-top:4px;
+    font-size:.66rem;
+    line-height:1.25;
+  }
+
+  html[data-app-target="stumpfnaht"] .area-4 .section-heading { margin-bottom:6px; }
+  html[data-app-target="stumpfnaht"] .area-4 .result-hero { padding:0 0 7px; }
+  html[data-app-target="stumpfnaht"] .area-4 .result-hero h2 {
+    margin:2px 0;
+    font-size:1.05rem;
+    line-height:1.2;
+  }
+  html[data-app-target="stumpfnaht"] .area-4 .result-hero p {
+    font-size:.74rem;
+    line-height:1.25;
+  }
+  html[data-app-target="stumpfnaht"] .results-list {
+    gap:6px;
+    margin-top:6px;
+  }
+  html[data-app-target="stumpfnaht"] .result-card {
+    grid-template-columns:34px minmax(0,1fr);
+    gap:6px;
+    padding:7px 8px;
+  }
+  html[data-app-target="stumpfnaht"] .result-card .rule-number {
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    font-size:.7rem;
+  }
+  html[data-app-target="stumpfnaht"] .result-card h3 {
+    font-size:.86rem;
+    line-height:1.2;
+  }
+  html[data-app-target="stumpfnaht"] .result-editions {
+    gap:4px;
+    margin-top:5px;
+  }
+  html[data-app-target="stumpfnaht"] .result-edition-row {
+    grid-template-columns:34px repeat(3,minmax(0,1fr));
+    gap:3px;
+    padding:4px;
+    border-radius:8px;
+  }
+  html[data-app-target="stumpfnaht"] .edition-label {
+    grid-row:auto;
+    min-height:38px;
+    border-radius:6px;
+    font-size:.62rem;
+  }
+  html[data-app-target="stumpfnaht"] .result-value {
+    grid-column:auto;
+    padding:2px 3px;
+    border-top:0;
+    border-left:1px solid rgba(23,61,95,.12);
+  }
+  html[data-app-target="stumpfnaht"] .result-value small {
+    margin-bottom:1px;
+    font-size:.54rem;
+    letter-spacing:.02em;
+  }
+  html[data-app-target="stumpfnaht"] .result-value strong {
+    font-size:.68rem;
+    line-height:1.18;
+  }
+  html[data-app-target="stumpfnaht"] .norm-difference-note {
+    grid-column:2 / -1;
+    font-size:.62rem;
+    line-height:1.2;
+  }
+  html[data-app-target="stumpfnaht"] .result-details {
+    margin-top:5px;
+    padding-top:5px;
+    font-size:.68rem;
+    line-height:1.25;
+  }
+  html[data-app-target="stumpfnaht"] .result-details > div { margin-top:5px; }
+  html[data-app-target="stumpfnaht"] .result-details ul { margin-top:3px; }
+}
+
+/* Der PDF-Bericht bleibt auch auf Smartphones im Querformat verborgen. */
+@media (orientation:landscape) and (max-width:950px) and (max-height:620px) {
+  html[data-app-target="stumpfnaht"] .result-actions-bottom {
+    display:none !important;
+  }
+}
+
 /* UI-05 bis UI-10: optionaler Normvergleich und zentrale Messwerte */
 .norm-comparison > small { display:block; margin-top:6px; color:var(--muted); line-height:1.4; }
 .norm-result-difference { border-color:#c78518 !important; background:#fff4d9 !important; box-shadow:inset 4px 0 0 #c78518; }

@@ -10,7 +10,7 @@
   "calculation_location": "protected-cloudflare-worker",
   "public_rule_library": false,
   "public_evaluation_engine": false,
-  "built_at": "2026-08-09T15:36:33.540Z",
+  "built_at": "2026-08-09T16:08:00.023Z",
   "files": {
     "assets/app.js": "3c5f6e8abdbc32aae14040873f87de84787b76fbac98fd16b433c3a8fa04d014",
     "assets/butt-geometry-svg.js": "fc4fa8f283a2ee2baed25cf1f4ec68fb64430c7bbfba41b828c5fbf10db97f65",
@@ -23,7 +23,7 @@
     "assets/report.js": "7e2eaafd8c9f005c0b2137e1c09f93fc1009a1d9d0172c74d74f9ba7f6d63ecd",
     "assets/result-format.js": "044d1e9cde1fd44944c338db6a2ff7335e49d274a1e7cf4b08d69751fcb696f3",
     "assets/secure-api-client.js": "b79a2ff382a28263951abcb8ed83fb82400627e163dd3362b360da9da3c33b20",
-    "assets/styles.css": "c69b399e2bff2a625457a71664cf82616d0c70877206429f1aaad1b17aa28da7",
+    "assets/styles.css": "696cba21377bf02151083f6fcfd0328c9d6bac6340826aae3b8e76711802f440",
     "assets/target-lock.js": "f0f768a8f797a036f6da29e2b66f430ade0abaa24c1a028e9829243e47adb721",
     "report.html": "f8aec01964e0413373dbcce78df0f1c2fa6e8e088fd5852acec6058c318ed55a"
   }
