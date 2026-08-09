@@ -1,4 +1,6 @@
-const state = { measurementOnly: false };
+const smartphoneQuickCheck = document.documentElement.dataset.appTarget === 'stumpfnaht'
+  && window.matchMedia('(max-width: 620px)').matches;
+const state = { measurementOnly: smartphoneQuickCheck };
 const centralRules = {
   fillet: new Set(['IMP-000010', 'IMP-000016', 'IMP-000020', 'IMP-000021', 'IMP-000039']),
   butt: new Set(['IMP-000009', 'IMP-000011', 'IMP-000038']),
