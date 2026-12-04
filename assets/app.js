@@ -1,5 +1,6 @@
-import { createRemoteEvaluationService, loadSecureBootstrap, GEOMETRY_TOLERANCE_MM } from './secure-api-client.js?v=b79a2ff382a2';
-import { openReport } from './report.js?v=7e2eaafd8c9f';
+import {setupMemberAccess, renderPublicAccess, startMemberLogin, memberHint, restoreInspection, memberError} from './member-access.js?v=6a78f26a8e99';
+import { createRemoteEvaluationService, loadSecureBootstrap, GEOMETRY_TOLERANCE_MM } from './secure-api-client.js?v=8a9824f5dcc6';
+import { openReport } from './report.js?v=75c7c9ce1f55';
 import { filletGeometrySvg } from './fillet-geometry-svg.js?v=3f0c695d871c';
 import { buttGeometrySvg } from './butt-geometry-svg.js?v=fc4fa8f283a2';
 
@@ -769,27 +770,39 @@ function scheduleLiveEvaluation(delay = 300) {
   state.liveTimer = window.setTimeout(evaluateLive, delay);
 }
 
-function downloadPdf() {
-  if (!state.lastResult) return;
+async function showMemberDetails() {
+  if (!state.lastPayload) return;
+  try {
+    const payload = state.lastPayload;
+    const result = await state.service.details(payload);
+    if (payload !== state.lastPayload) return;
+    state.lastResult = {...result,report:payload.report};
+    renderResults(state.lastResult);
+  } catch(error) {
+    if (error.status === 401 || !error.status) startMemberLogin();
+    else showAlert([memberError(error)]);
+  }
+}
+
+async function downloadPdf() {
+  if (!state.lastResult || !state.lastPayload) return;
+  const openAccess = state.service.accessMode === 'self-service';
+  if (openAccess && !memberHint()) { startMemberLogin(); return; }
+  // Open synchronously to preserve the browser's user gesture across the API request.
+  const reportWindow = openAccess ? window.open('about:blank','_blank') : null;
+  if (openAccess && !reportWindow) { showAlert(['Bitte erlaube das Berichtfenster für diese Seite.']); return; }
   const button = $('#download-pdf');
   button.disabled = true;
-  button.textContent = 'Bericht wird geöffnet …';
   try {
-    const reportData = {
-      ...state.lastResult,
-      report: {
-        ...(state.lastResult.report || {}),
-        ...optionalReportData(),
-        notes: $('#report_notes').value.trim(),
-      },
-    };
-    openReport(reportData, state.config);
-  } catch (error) {
-    showAlert(String(error.message || error).split('\n'));
-  } finally {
-    button.disabled = false;
-    button.textContent = 'pdf-Bericht';
-  }
+    const payload = collectPayload();
+    const evaluated = openAccess ? await state.service.report(payload) : state.lastResult;
+    const reportData = {...evaluated,report:payload.report};
+    openReport(reportData,state.config,reportWindow);
+  } catch(error) {
+    reportWindow?.close();
+    if (openAccess && (error.status === 401 || !error.status)) startMemberLogin();
+    else showAlert([memberError(error)]);
+  } finally { button.disabled = false; }
 }
 
 function bindStaticInputs() {
@@ -846,7 +859,15 @@ async function init() {
   }
   $('#footer-library').textContent = `Regelbibliothek ${state.config.library.version} · ${state.config.criteria.length} aktive V1-Kriterien · geschützte serverseitige Berechnung`;
   document.body.classList.add((state.config.app_mode || 'test') !== 'production' ? 'test-mode' : 'production-mode');
-  updateJointVisuals();
+  restoreInspection();
+  await updateJointVisuals();
+  restoreInspection({remove:true});
+  for (const id of FILLET_MEASUREMENT_IDS) {
+    const field = document.getElementById('geo-'+id);
+    if (field) { state.filletMeasurements.values[id]=field.value; state.filletMeasurements.automatic[id]=field.dataset.valueMode !== 'manual'; }
+  }
+  await refreshGeometry({schedule:false});
+  setupMemberAccess(state.service, showMemberDetails);
   bindStaticInputs();
   state.initialized = true;
   renderIncompleteState(frontendValidation());
@@ -902,6 +923,11 @@ renderResults = function renderResultsSemantic(data) {
       : 'Bewertung noch nicht abschließend';
   const combined = data.geometry?.combined_features ? ' | mehrere geometrische Merkmale getrennt bewertet' : '';
   summary.querySelector('p').innerHTML = `Prüfstatus: <strong>${inspectionLabels[primary.inspection_status] || primary.inspection_status}</strong> | 2023 SOLL: <strong>${primary.required_quality}</strong> | Bewertung: <strong>${primary.achieved_quality ? `${primary.achieved_quality} erreicht` : statusLabels[primary.status] || primary.status}</strong>${combined}`;
+  if (renderPublicAccess(data)) {
+    if (jointType() === 'butt' && data.butt_statuses) { state.buttGeometryStatuses = data.butt_statuses; renderButtGeometry(); }
+    $('#download-pdf').disabled = false;
+    return;
+  }
   const comparisonById = Object.fromEntries((data.comparison?.results || []).map(item => [item.rule_id, item]));
   $('#results-list').innerHTML = primary.results.map(item => {
     const comparison = comparisonById[item.rule_id];

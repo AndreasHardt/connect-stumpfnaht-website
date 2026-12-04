@@ -4,12 +4,17 @@ const JSON_HEADERS = Object.freeze({
 });
 
 async function readJson(response) {
+  if (response.type === 'opaqueredirect' || (response.ok && !response.headers.get('Content-Type')?.includes('application/json'))) {
+    const error = new Error('LOGIN_REQUIRED'); error.status = 401; throw error;
+  }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const messages = Array.isArray(payload.errors)
       ? payload.errors
       : [payload.error || `Serveranfrage fehlgeschlagen (${response.status}).`];
-    throw new Error(messages.join('\n'));
+    const error = new Error(messages.join('\n'));
+    error.status = response.status;
+    throw error;
   }
   return payload;
 }
@@ -19,6 +24,7 @@ async function request(path, payload) {
     method: 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
+    redirect: 'manual',
     headers: JSON_HEADERS,
     body: JSON.stringify(payload),
   }));
@@ -38,6 +44,9 @@ export function createRemoteEvaluationService(bootstrap) {
   }
   return {
     config: bootstrap.config,
+    accessMode: bootstrap.access_mode || 'closed',
+    details: payload => request('./api/member/evaluate', {...payload, report:{}}),
+    report: payload => request('./api/member/report', {...payload, report:{}}),
     evaluatePayload: async payload => {
       const report = payload.report || {};
       const result = await request('./api/evaluate', {...payload, report: {}});
@@ -49,3 +58,4 @@ export function createRemoteEvaluationService(bootstrap) {
 }
 
 export const GEOMETRY_TOLERANCE_MM = 0.1;
+
