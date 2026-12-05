@@ -882,7 +882,7 @@ import {
   actualText as formatActual,
   assessmentText as formatAssessment,
   detailsText as formatDetails,
-} from './result-format.js?v=611feea48cfa';
+} from './result-format.js?v=b8edad5fc4c8';
 
 function resultDiffers(primary, comparison) {
   return Boolean(comparison)

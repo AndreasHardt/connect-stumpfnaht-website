@@ -860,6 +860,13 @@ button.primary,button.secondary { padding:9px 14px; }
   }
 }
 
+:lang(es) #access-face-field > span:after {
+  content:"Se puede inspeccionar la cara de la soldadura.";
+}
+:lang(es) .compact-general-field .switch-row input#access_root + span:after {
+  content:"Se puede inspeccionar la raíz de la soldadura.";
+}
+
 /* UI-05 bis UI-10: optionaler Normvergleich und zentrale Messwerte */
 .norm-comparison > small { display:block; margin-top:6px; color:var(--muted); line-height:1.4; }
 .norm-result-difference { border-color:#c78518 !important; background:#fff4d9 !important; box-shadow:inset 4px 0 0 #c78518; }

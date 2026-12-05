@@ -460,7 +460,94 @@ export const phrases = Object.freeze({
   "Grenzwert überschritten.": "Se supera el límite."
 });
 
+const inspectionHints = Object.freeze({
+  "Auch kleine sichtbare Risse sind zu erfassen.": "Registre también las grietas visibles de pequeño tamaño.",
+  "Bei 'Ja' ist die geforderte Bewertungsgruppe nicht erfüllt.": "Si la respuesta es «Sí», no se cumple el nivel de calidad exigido.",
+  "Sichtprüfung; weitergehende Prüfung nur nach gesondertem Prüfplan": "Inspección visual. Realice ensayos adicionales solo si hay un plan de inspección específico.",
+  "Der Endbereich der Schweißnaht wird auf Rissbildung im Endkrater geprüft.": "Examine el extremo de la soldadura para detectar grietas en el cráter final.",
+  "Bei Ja wird der größte sichtbare Porendurchmesser gemessen.": "Si la respuesta es «Sí», mida el diámetro del mayor poro visible.",
+  "Die zulässige Größe hängt von Nahtart, Dicke und Normausgabe ab.": "El tamaño admisible depende del tipo de soldadura, del espesor y de la edición de la norma.",
+  "Sichtprüfung und Maßstab/Schieblehre": "Inspección visual y regla graduada o calibre",
+  "Endkrater am Schweißnahtende prüfen und bei Bedarf ausmessen.": "Examine el cráter final de la soldadura y mida sus dimensiones cuando proceda.",
+  "Sichtprüfung, Tiefenmaß und Maßstab": "Inspección visual, profundímetro y regla graduada",
+  "Nur sichtbar feststellbare Bindefehler gehören in den VT-Assistenten.": "Este asistente de inspección visual solo contempla las faltas de fusión detectables visualmente.",
+  "Sichtprüfung; Mikrobindefehler nur im späteren Expertenmodus": "Inspección visual. La microfalta de fusión se contempla únicamente en el futuro modo experto.",
+  "Nur bei einseitig geschweißter, voll durchgeschweißter Stumpfnaht und zugänglicher Wurzel.": "Solo se aplica a una soldadura a tope de penetración completa, realizada por un solo lado y con la raíz accesible.",
+  "Sichtprüfung und Tiefenmaß": "Inspección visual y profundímetro",
+  "Nur bei einseitig geschweißter Stumpfnaht und zugänglicher Wurzel.": "Solo se aplica a una soldadura a tope realizada por un solo lado y con la raíz accesible.",
+  "4-Skalen-Lehre oder Tiefenmaß": "Galga de cuatro escalas o profundímetro",
+  "Tiefe an der zugänglichen Wurzelseite der Stumpfnaht messen.": "Mida la profundidad en la raíz accesible de la soldadura a tope.",
+  "Ein weicher Übergang und die Bedingung 'kurze Unregelmäßigkeit' sind erforderlich.": "Se requiere una transición suave y debe cumplirse la condición de imperfección corta.",
+  "Überhöhung h und zugehörige Breite b der Decklage erfassen.": "Registre el sobreespesor h y la anchura b correspondiente de la pasada de acabado.",
+  "Zusätzlich ist ein weicher Übergang erforderlich.": "También se requiere una transición suave.",
+  "4-Skalen-Lehre und Maßstab": "Galga de cuatro escalas y regla graduada",
+  "Überhöhung h und zugehörige Breite b der Kehlnaht erfassen.": "Registre la convexidad h y la anchura b correspondiente de la soldadura en ángulo.",
+  "Höhe h und Breite b der Wurzelüberhöhung erfassen.": "Registre la altura h y la anchura b del exceso de penetración en la raíz.",
+  "Bei Stumpfnähten den Decklagenübergang, bei Kehlnähten beide Übergänge α1 und α2 prüfen.": "En las soldaduras a tope, compruebe el acuerdo de la pasada de acabado. En las soldaduras en ángulo, compruebe ambos acuerdos α1 y α2.",
+  "Der kleinste gemessene Winkel bestimmt das Ergebnis.": "El menor ángulo medido determina el resultado.",
+  "Winkelmesser / Schweißnahtlehre": "Transportador de ángulos o galga de soldadura",
+  "Sichtprüfung und Maßstab": "Inspección visual y regla graduada",
+  "Variante auswählen, Maß h erfassen und Länge sowie Übergang bewerten.": "Seleccione la variante, registre la dimensión h y evalúe la longitud y la transición.",
+  "Nur kurze Unregelmäßigkeiten mit weichem Übergang können zulässig sein.": "Para que puedan ser admisibles, las imperfecciones deben ser cortas y presentar una transición suave.",
+  "Vorhandensein genügt für die Bewertung.": "Para la evaluación basta con determinar si la imperfección está presente.",
+  "Sichtprüfung": "Inspección visual",
+  "z1 und z2 werden gemessen; h = |z1 − z2| wird automatisch berechnet.": "Mida z1 y z2. El asistente calcula automáticamente h = |z1 − z2|.",
+  "Die Regel gilt nicht bei ausdrücklich festgelegter unsymmetrischer Kehlnaht.": "La regla no se aplica cuando se especifica expresamente una soldadura en ángulo asimétrica.",
+  "4-Skalen-Lehre": "Galga de cuatro escalas",
+  "Tiefe h an einer zugänglichen Wurzel messen.": "Mida la profundidad h en una raíz accesible.",
+  "Kurze Unregelmäßigkeit und weicher Übergang sind je nach Gruppe erforderlich.": "Según el nivel, se exige que la imperfección sea corta y que la transición sea suave.",
+  "Schwammige Wurzelausbildung infolge Blasenbildung visuell feststellen.": "Determine visualmente si la raíz presenta un aspecto esponjoso debido a la formación de burbujas.",
+  "Soll-a und tatsächliche Kehlnahtdicke werden verglichen; h wird automatisch berechnet.": "Se compara la garganta nominal a con la garganta real de la soldadura en ángulo. El asistente calcula h automáticamente.",
+  "Sichtprüfung; Beeinflussung des Grundwerkstoffs nach Projektvorgabe fachlich beurteilen": "Inspección visual. Evalúe la alteración del metal base de acuerdo con los requisitos del proyecto.",
+  "Die Norm gibt keine allgemeine Maßgrenze vor.": "La norma no establece un límite dimensional general.",
+  "Eine projekt- oder anwendungsspezifische Vorgabe ist für die Entscheidung erforderlich.": "La decisión requiere un criterio específico del proyecto o de la aplicación.",
+  "Bauteilvariante auswählen und h gegenüber der einwandfreien Lage messen.": "Seleccione la variante del componente y mida la desviación h respecto de la posición correcta.",
+  "Für die Berechnung ist die geringere Bauteildicke t maßgebend.": "El cálculo se basa en el menor espesor t de los componentes.",
+  "Lineal, Tiefenmaß oder geeignete Schweißnahtlehre": "Regla, profundímetro o galga de soldadura adecuada",
+  "Spalt h und Kehlnaht-Bezugsgröße erfassen.": "Registre la separación h y la magnitud de referencia de la soldadura en ángulo.",
+  "Ein Sonderausgleich durch vergrößerte Kehlnahtdicke darf nicht automatisch angenommen werden.": "No dé por supuesta la compensación de la separación mediante un aumento de la garganta.",
+  "Fühlerlehre und Schweißnahtlehre": "Galga de espesores y galga de soldadura",
+  "Messmittel:": "Instrumentos de medición:",
+  "Die Deckseite der Schweißnaht kann geprüft werden.": "Se puede inspeccionar la cara de la soldadura.",
+  "Die Wurzelseite der Schweißnaht kann geprüft werden.": "Se puede inspeccionar la raíz de la soldadura."
+});
+
+// The current edition, dimensions and quality levels come from the server's display text.
+const parameterizedHints = Object.freeze({
+  "{0} sind Tiefe und Öffnungsmaß zu bewerten; {1} nur die Tiefe.": "En {0} se evalúan la profundidad y la dimensión de la abertura. En {1} solo se evalúa la profundidad.",
+  "Ein sichtbarer Bindefehler ist in {0}, {1} und {2} nicht zulässig.": "Una falta de fusión visible no es admisible en los niveles {0}, {1} y {2}.",
+  "Nur Bewertungsgruppe {0} lässt eine kurze, begrenzte Unregelmäßigkeit zu.": "Solo el nivel de calidad {0} admite una imperfección corta de dimensiones limitadas.",
+  "Linken und rechten bzw. beide Kehlnahtübergänge getrennt erfassen; Standardwert {0} mm.": "Registre por separado los acuerdos izquierdo y derecho o los dos acuerdos de la soldadura en ángulo. El valor predeterminado es {0} mm.",
+  "Bei t ≤ {0} mm ist zusätzlich die Bedingung 'kurze Unregelmäßigkeit' zu erfüllen.": "Si t ≤ {0} mm, también debe cumplirse la condición de imperfección corta.",
+  "Die Ausgabe {0} fordert zusätzlich ausdrücklich einen weichen Übergang.": "La edición de {0} exige además expresamente una transición suave.",
+  "Bei t > {0} mm gilt zusätzlich eine absolute Obergrenze.": "Si t > {0} mm, también se aplica un límite superior absoluto.",
+  "Bei {0} sind Höhe h und Breite b zu messen; bei {1} und {2} ist Überlauf unzulässig.": "Para el nivel {0}, mida la altura h y la anchura b. En los niveles {1} y {2}, el solapamiento no es admisible.",
+  "Ein vorhandener Überlauf erfüllt {0} oder {1} nicht.": "Si hay solapamiento, no se cumplen los niveles {0} o {1}.",
+  "Durchbrand ist in {0}, {1} und {2} nicht zulässig.": "La perforación no es admisible en los niveles {0}, {1} y {2}.",
+  "In {0} und {1} nicht zulässig; {2} unterscheidet sich zwischen {3} und {4}.": "No es admisible en los niveles {0} y {1}. Para el nivel {2}, la evaluación difiere entre {3} y {4}.",
+  "Bei {0} muss zusätzlich die beim Wiederbeginn entstandene Unregelmäßigkeit bewertet werden.": "Para el nivel {0}, evalúe también la imperfección que se haya producido al reanudar el soldeo.",
+  "In {0} und {1} ist der Ansatzfehler nicht zulässig.": "La reanudación defectuosa no es admisible en los niveles {0} y {1}.",
+  "Nur kurze Unregelmäßigkeiten können in {0} oder {1} zulässig sein.": "En los niveles {0} o {1} solo pueden ser admisibles las imperfecciones cortas.",
+  "{0} lässt eine zu große Kehlnahtdicke ohne Maßgrenze zu.": "El nivel {0} admite una garganta excesiva sin límite dimensional.",
+  "Bei {0} ist zu beurteilen, ob die Eigenschaften des Grundwerkstoffs beeinflusst wurden.": "Para el nivel {0}, evalúe si se han alterado las propiedades del metal base.",
+  "In {0} und {1} ist eine Zündstelle nicht zulässig.": "El cebado de arco fuera de la soldadura no es admisible en los niveles {0} y {1}."
+});
+
+function translatedVersion(version) {
+  return version.replace('Datenqualitätsaudit, Scope-Bereinigung und JSON-Exportvorbereitung', 'auditoría de calidad de los datos, revisión del alcance y preparación de la exportación JSON');
+}
+
 export function translateSpanish(text) {
+  if (Object.hasOwn(inspectionHints, text)) return inspectionHints[text];
+  if (text.endsWith(' ·')) return translateSpanish(text.slice(0, -2)) + ' ·';
+  const parameters = [];
+  const hint = text.replace(/\b[BCD]\b|\b(?:19|20)\d{2}\b|\b\d+(?:[,.]\d+)?(?= mm\b)/g, value => {
+    parameters.push(value);
+    return '{' + (parameters.length - 1) + '}';
+  });
+  if (parameters.length && Object.hasOwn(parameterizedHints, hint)) {
+    return parameterizedHints[hint].replace(/\{(\d+)\}/g, (_, index) => parameters[index]);
+  }
   if (Object.hasOwn(phrases, text)) return phrases[text];
   const levelResult = text.match(/^Erreichte Bewertungsgruppe ([BCD]); Anforderung ([BCD]) (erfüllt|nicht erfüllt)\.$/);
   if (levelResult) {
@@ -494,11 +581,11 @@ export function translateSpanish(text) {
   const library = text.match(/^Regelbibliothek (.+) [|·] (\d+) aktive V1-Kriterien [|·] (geschützte serverseitige Berechnung|Berechnung lokal im Browser)$/);
   if (library) {
     const [, version, criteria, calculation] = library;
-    return 'Biblioteca de reglas ' + version + ' | ' + criteria + ' criterios V1 activos | ' +
+    return 'Biblioteca de reglas ' + translatedVersion(version) + ' | ' + criteria + ' criterios V1 activos | ' +
       (calculation.startsWith('geschützte') ? 'cálculo protegido en el servidor' : 'cálculo local en el navegador');
   }
   const audit = text.match(/^Regelbibliothek (.+?) \| Inhaltshash (.+?) \| Assistentversion (.+?)\. Die Bewertung gilt nur für den dokumentierten, zugänglichen Prüfbereich\.$/);
-  if (audit) return 'Biblioteca de reglas ' + audit[1] + ' | Hash del contenido ' + audit[2] + ' | Versión del asistente ' + audit[3] + '. La evaluación solo se aplica a la zona de inspección accesible y documentada.';
+  if (audit) return 'Biblioteca de reglas ' + translatedVersion(audit[1]) + ' | Hash del contenido ' + audit[2] + ' | Versión del asistente ' + audit[3] + '. La evaluación solo se aplica a la zona de inspección accesible y documentada.';
   const tolerance = text.match(/^Symmetrie- und Profiltoleranz: (.+?); messtechnische, nicht normative Toleranz\. Die farbige Linie vom Wurzelpunkt bis m zeigt ausschließlich diesen Geometriestatus; Einbrandkerben und andere separate Kriterien ändern ihre Farbe nicht\.$/);
   if (tolerance) return 'Tolerancia de simetría y perfil: ' + tolerance[1] + '. Es una tolerancia de medición y no un límite normativo. La línea de color entre el punto de raíz y m solo indica este estado geométrico. Las mordeduras y los demás criterios independientes no cambian su color.';
   const access = text.match(/^Deckseite: (ja|nein|vorausgesetzt); Wurzelseite: (ja|nein)$/);

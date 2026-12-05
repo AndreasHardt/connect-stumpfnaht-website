@@ -1,4 +1,4 @@
-import { translateSpanish } from './assistant-i18n-es.js?v=d3606df81dbc';
+import { translateSpanish } from './assistant-i18n-es.js?v=ef6561064339';
 
 const LOCALE_TAGS = Object.freeze({ de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' });
 const SELECTOR_LABELS = { de: 'Sprachauswahl', en: 'Language selection', fr: 'Choix de la langue', es: 'Selector de idioma' };

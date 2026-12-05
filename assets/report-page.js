@@ -1,11 +1,11 @@
-import { locale, localeTag, translate } from './assistant-i18n.js?v=52600712fa62';
+import { locale, localeTag, translate } from './assistant-i18n.js?v=4d6a390b253d';
 import {
   formatNumber,
   requirementText,
   actualText,
   assessmentText,
   statusLabel,
-} from './result-format.js?v=611feea48cfa';
+} from './result-format.js?v=b8edad5fc4c8';
 import { filletGeometrySvg } from './fillet-geometry-svg.js?v=3f0c695d871c';
 import { buttGeometrySvg } from './butt-geometry-svg.js?v=fc4fa8f283a2';
 

@@ -10,11 +10,11 @@
   "calculation_location": "protected-cloudflare-worker",
   "public_rule_library": false,
   "public_evaluation_engine": false,
-  "built_at": "2026-12-05T16:30:07.610Z",
+  "built_at": "2026-12-05T16:50:37.357Z",
   "files": {
-    "assets/app.js": "cc86ae8605556c0739ddb7fb9fcc78ecd339b0ea828558a11cf3e084c286dc27",
-    "assets/assistant-i18n-es.js": "d3606df81dbc3c0048e035afc22ed515058a275f3ece4b9b29071164ceb18f68",
-    "assets/assistant-i18n.js": "52600712fa62866aff647aad6efe451e1f5c943d4fdbab24c55578bd44e6189d",
+    "assets/app.js": "f5f67e3c29b960084f2904d1455427dc8b8b53f1b9b0f23805bf2693c92156f8",
+    "assets/assistant-i18n-es.js": "ef65610643394865935ec936559dc3a604e60951467d53219df3fa7c8b96895c",
+    "assets/assistant-i18n.js": "4d6a390b253d25b44ec614878aad66b828f6b19950d7e3ff15ecf3d6fe75bc64",
     "assets/butt-geometry-svg.js": "fc4fa8f283a2ee2baed25cf1f4ec68fb64430c7bbfba41b828c5fbf10db97f65",
     "assets/criterion-filter.js": "2fe00451c104bf3caa9f699d523c900d7be03ba2d2f5b0afaa5de1d5a3f60590",
     "assets/fillet-geometry-svg.js": "3f0c695d871c9ee4ceb26bec2c1c43e9117b178b715de8669779a38847d92580",
@@ -23,13 +23,13 @@
     "assets/member-access.css": "04af0261eef1b758f6bb9dd8cdaf4bf0e95068d7656747ec76415348608295e4",
     "assets/member-access.js": "a7c1071526468d382a30fe3bf6265f746d089b508282ae071850652f3d62604d",
     "assets/member-registration.js": "45e86e28976390126fc8893a20e82464b8cfa9a4c816de8bf09eec6aef96ae46",
-    "assets/report-page.js": "947201206045e619dfe611c6dec9565c9eb7b58b0f4dc063362e40edeb30454e",
+    "assets/report-page.js": "df9a533ba74eada98ba4c893470fa87caf15fd4862396378e73460ffb65c1e96",
     "assets/report.css": "e122e9d5a0d2b45a229936fd2cce8a7fb3997ec1dd8d064abbac159d017a245c",
     "assets/report.js": "2c7ca3ddbe8d71587f7b467c5c98238314b684f18325494c7ea5ed2b1daf2c9d",
-    "assets/result-format.js": "611feea48cfa4c1e8f1b4bbfc4758d0cec415e724c96828dafdeae3925b2f7a1",
+    "assets/result-format.js": "b8edad5fc4c83ba5b18f9ea019d398a59cacbfae76f87236337edb6be9073677",
     "assets/secure-api-client.js": "8a9824f5dcc6e8a0b0e58664555e4db9d4ba23f8dc38f47eccf7cf6146b01750",
-    "assets/styles.css": "6e81a10c88dcf1c984010004aae512f2964ef446af79436b1fe0e2305c17fa50",
+    "assets/styles.css": "04292c81070ae397c0b49490661e39b3b7de8743b3f7f0e91dde5c3907cb1f2a",
     "assets/target-lock.js": "f0f768a8f797a036f6da29e2b66f430ade0abaa24c1a028e9829243e47adb721",
-    "report.html": "2512f263a557032d3c335f168a8126ee39760320b8db94c935bce1294393d26b"
+    "report.html": "05c88877b54daef581ab17e4746a0dda465c9ae3cb0cc1e73392ee2c49e923a3"
   }
 }
