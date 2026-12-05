@@ -42,6 +42,9 @@ export function memberError(error) {
   return messages[error.message] || error.message;
 }
 export function setupMemberAccess(service, showDetails) {
+  document.querySelector('.site-header-inner')?.addEventListener('click', event => {
+    if (!event.defaultPrevented && event.target.closest('.assistant-language-switcher a')) preserveInspection();
+  });
   if (service.accessMode !== 'self-service') return;
   rememberMember();
   const panel = document.createElement('div'); panel.className='member-tools';

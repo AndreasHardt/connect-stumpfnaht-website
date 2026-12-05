@@ -11,6 +11,8 @@ export function openReport(data, config, existingWindow = null) {
   localStorage.setItem(key, JSON.stringify(payload));
 
   const reportUrl = new URL('./report.html', window.location.href);
+  const locale = globalThis.__connectLocale || 'de';
+  reportUrl.searchParams.set('lang', locale);
   reportUrl.hash = encodeURIComponent(key);
   const reportWindow = existingWindow || window.open(reportUrl.href, '_blank');
   if (!reportWindow) {

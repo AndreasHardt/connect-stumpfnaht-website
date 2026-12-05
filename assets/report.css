@@ -2,16 +2,19 @@
   size:A4 portrait;
   margin:6mm 6mm 12mm;
   @bottom-left {
-    content:"Berichtsnummer: " var(--report-id);
+    content:var(--report-number-label, "Berichtsnummer: ") var(--report-id);
     color:#65727b;
     font:6.5pt Arial,Helvetica,sans-serif;
   }
   @bottom-right {
-    content:"Seite " counter(page) " von " counter(pages);
+    content:var(--page-label, "Seite ") counter(page) var(--page-of, " von ") counter(pages);
     color:#65727b;
     font:6.5pt Arial,Helvetica,sans-serif;
   }
 }
+:root:lang(es){--report-number-label:"Número de informe: ";--page-label:"Página ";--page-of:" de "}
+:root:lang(en){--report-number-label:"Report number: ";--page-label:"Page ";--page-of:" of "}
+:root:lang(fr){--report-number-label:"Numéro de rapport : ";--page-label:"Page ";--page-of:" sur "}
 :root{--report-id:"—";--navy:#263746;--blue:#3f7898;--pale:#edf3f6;--green:#29704d;--red:#b23a3a;--amber:#9a6a18;--ink:#202a31;--muted:#65727b;--line:#cbd4da;--grey:#6d7880}
 *{box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:7.2pt;line-height:1.2;margin:0;background:#edf1f3}

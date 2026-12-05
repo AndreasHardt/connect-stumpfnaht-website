@@ -1,10 +1,11 @@
+import { locale, localeTag, translate } from './assistant-i18n.js?v=52600712fa62';
 import {
   formatNumber,
   requirementText,
   actualText,
   assessmentText,
   statusLabel,
-} from './result-format.js?v=044d1e9cde1f';
+} from './result-format.js?v=611feea48cfa';
 import { filletGeometrySvg } from './fillet-geometry-svg.js?v=3f0c695d871c';
 import { buttGeometrySvg } from './butt-geometry-svg.js?v=fc4fa8f283a2';
 
@@ -90,17 +91,20 @@ function geometryFigure(geometry, jointType, result) {
   return `<figure class="report-geometry-figure" aria-label="Grafische Darstellung der ${escapeHtml(jointType)}">${svg}</figure>`;
 }
 
+const localizedReportOptions = new Set(['inspection_stage', 'inspected_side', 'visual_method']);
+
 function optionalReportSection(title, report, definitions) {
   const values = definitions.flatMap(([id, label, unit = '']) => {
     const value = String(report[id] || '').trim();
-    return value ? [{label, value: `${value}${unit}`} ] : [];
+    const displayedValue = localizedReportOptions.has(id) ? translate(value) : value;
+    return value ? [{label, value: `${displayedValue}${unit}`} ] : [];
   });
   if (!values.length) return '';
   const rows = [];
   for (let index = 0; index < values.length; index += 2) {
     const left = values[index];
     const right = values[index + 1];
-    rows.push(`<tr><td>${escapeHtml(left.label)}</td><td>${escapeHtml(left.value)}</td>${right ? `<td>${escapeHtml(right.label)}</td><td>${escapeHtml(right.value)}</td>` : '<td></td><td></td>'}</tr>`);
+    rows.push(`<tr><td>${escapeHtml(left.label)}</td><td translate="no">${escapeHtml(left.value)}</td>${right ? `<td>${escapeHtml(right.label)}</td><td translate="no">${escapeHtml(right.value)}</td>` : '<td></td><td></td>'}</tr>`);
   }
   return `<section class="optional-report-section"><h2>${escapeHtml(title)}</h2><table class="info optional-report-table">${rows.join('')}</table></section>`;
 }
@@ -178,9 +182,9 @@ function reportHeader(report, access, result, edition, config, today, geometry) 
       <h1>${edition === 2023 ? 'Bericht nach DIN EN ISO 5817:2023' : 'Vergleichsbericht nach DIN EN ISO 5817:2014'}</h1>
       ${edition === 2014 ? '<div class="legacy-notice"><strong>Vergleich nach älterer Normausgabe.</strong> Maßgebend bleibt die Ausgabe 2023.</div>' : ''}
       <table class="info report-head-info">
-      <tr><td>Prüfort</td><td>${escapeHtml(report.location || '—')}</td><td>Berichtsnummer</td><td>${escapeHtml(report.report_id || '—')}</td></tr>
-      <tr><td>Prüfer</td><td>${escapeHtml(report.inspector || '—')}</td><td>Prüfdatum</td><td>${escapeHtml(report.inspection_date || today)}</td></tr>
-      <tr><td>Bauteil</td><td>${escapeHtml(report.component || '—')}</td><td>WPS-Nr.</td><td>${escapeHtml(report.wps || '—')}</td></tr>
+      <tr><td>Prüfort</td><td translate="no">${escapeHtml(report.location || '—')}</td><td>Berichtsnummer</td><td translate="no">${escapeHtml(report.report_id || '—')}</td></tr>
+      <tr><td>Prüfer</td><td translate="no">${escapeHtml(report.inspector || '—')}</td><td>Prüfdatum</td><td translate="no">${escapeHtml(report.inspection_date || today)}</td></tr>
+      <tr><td>Bauteil</td><td translate="no">${escapeHtml(report.component || '—')}</td><td>WPS-Nr.</td><td translate="no">${escapeHtml(report.wps || '—')}</td></tr>
       <tr><td>Nahtart</td><td>${escapeHtml(result.joint_type)}</td><td>Normausgabe</td><td>DIN EN ISO 5817:${edition}</td></tr>
       <tr><td>SOLL-Bewertungsgruppe</td><td>${escapeHtml(result.required_quality)}</td><td>Zugänglichkeit</td><td>${accessText}</td></tr>
       </table>
@@ -207,9 +211,9 @@ function reportSection({ edition, result, otherResult, report, geometry, access,
     <h2>Einzelergebnisse – Ausgabe ${edition}</h2>
     <div class="table-context">SOLL bezeichnet die Anforderung, IST den festgestellten Befund oder Messwert. Berechnungsgrundlage und Normvergleich sind kompakt in Kriterium beziehungsweise Status zusammengeführt.</div>
     <table class="result-table"><thead><tr><th>Nr.</th><th>Kriterium / Berechnungsgrundlage</th><th>SOLL</th><th>IST</th><th>Bemerkung</th><th>Status</th></tr></thead><tbody>${resultRows(result, otherResult, edition)}</tbody></table>
-    ${report.notes ? `<h2 class="report-notes-title">Bemerkungen</h2><div class="report-notes">${escapeHtml(report.notes)}</div>` : ''}
+    ${report.notes ? `<h2 class="report-notes-title">Bemerkungen</h2><div class="report-notes" translate="no">${escapeHtml(report.notes)}</div>` : ''}
     <div class="note report-responsibility"><strong>Verantwortlichkeit:</strong> Der Prüfer ist für Inhalt und Richtigkeit dieses Berichts verantwortlich.</div>
-    <div class="signature"><div><span class="signature-line"></span><div><strong>Prüfer:</strong> ${escapeHtml(report.inspector || '—')} <strong>Datum:</strong> ${escapeHtml(today)}</div></div></div>
+    <div class="signature"><div><span class="signature-line"></span><div><strong>Prüfer:</strong> <span translate="no">${escapeHtml(report.inspector || '—')}</span> <strong>Datum:</strong> ${escapeHtml(today)}</div></div></div>
     </div>
     <div class="report-actions"><button class="print" type="button" data-print-edition="${edition}">Bericht ${edition} drucken</button></div>
     </div></section>`;
@@ -233,9 +237,10 @@ function renderReport(payload) {
   const access = data.accessibility || {};
   geometry.accessibility = access;
   const isTest = (data.app_mode || config.app_mode) !== 'production';
-  const today = new Intl.DateTimeFormat('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'}).format(new Date());
+  const today = new Intl.DateTimeFormat(localeTag, {day:'2-digit', month:'2-digit', year:'numeric'}).format(new Date());
   document.documentElement.style.setProperty('--report-id', JSON.stringify(report.report_id || '—'));
-  document.title = report.report_id || 'ISO5817-Prüfbericht';
+  document.querySelector('title')?.setAttribute('translate', 'no');
+  document.title = report.report_id || translate('ISO5817-Prüfbericht');
   document.querySelector('#reports').innerHTML =
     reportSection({ edition: 2023, result: primary, otherResult: comparison, report, geometry, access, config, today, isTest })
     + (comparison ? reportSection({ edition: 2014, result: comparison, otherResult: primary, report, geometry, access, config, today, isTest }) : '');
@@ -250,13 +255,15 @@ function printEdition(edition) {
 }
 
 function returnToInspection() {
+  const inspectionUrl = new URL('./', location.href);
+  inspectionUrl.searchParams.set('lang', locale);
   if (window.opener && !window.opener.closed) {
     window.opener.focus();
     window.close();
-    window.setTimeout(() => location.assign('./'), 250);
+    window.setTimeout(() => location.assign(inspectionUrl.href), 250);
     return;
   }
-  location.assign('./');
+  location.assign(inspectionUrl.href);
 }
 
 function showError(error) {

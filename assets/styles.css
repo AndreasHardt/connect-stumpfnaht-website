@@ -308,6 +308,15 @@ body.production-mode .test-system-banner { display:none; }
   #geometry-fields .input-unit { max-width:9rem; }
   .area-2 .schematic svg { max-height:none; }
 }
+
+.assistant-language-switcher { display:flex; flex-wrap:wrap; gap:.35rem; margin-left:auto; align-self:flex-start; }
+.assistant-language-switcher a { display:inline-flex; align-items:center; justify-content:center; min-width:2.5rem; min-height:2.25rem; padding:.3rem .55rem; border:1px solid currentColor; border-radius:.35rem; color:inherit; text-decoration:none; font-weight:700; }
+.assistant-language-switcher a:hover,.assistant-language-switcher a:focus-visible { text-decoration:underline; }
+.assistant-language-switcher a[aria-current="page"] { background:#fff; color:#173d5f; }
+@media (max-width:700px) {
+  .assistant-language-switcher { width:100%; margin-top:.5rem; }
+  .assistant-language-switcher a { flex:1; }
+}
 /* Paket 4: harmonisiertes technisches Farbkonzept und CAD-Banner */
 :root {
   --navy:#263746;

@@ -1,6 +1,6 @@
-import {setupMemberAccess, renderPublicAccess, startMemberLogin, memberHint, restoreInspection, memberError} from './member-access.js?v=6a78f26a8e99';
+import {setupMemberAccess, renderPublicAccess, startMemberLogin, memberHint, restoreInspection, memberError} from './member-access.js?v=a7c107152646';
 import { createRemoteEvaluationService, loadSecureBootstrap, GEOMETRY_TOLERANCE_MM } from './secure-api-client.js?v=8a9824f5dcc6';
-import { openReport } from './report.js?v=75c7c9ce1f55';
+import { openReport } from './report.js?v=2c7ca3ddbe8d';
 import { filletGeometrySvg } from './fillet-geometry-svg.js?v=3f0c695d871c';
 import { buttGeometrySvg } from './butt-geometry-svg.js?v=fc4fa8f283a2';
 
@@ -53,7 +53,7 @@ function numberOrNull(value) {
 }
 function formatNumber(value) {
   return Number.isFinite(Number(value))
-    ? Number(value).toLocaleString('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1})
+    ? Number(value).toLocaleString(globalThis.__connectLocaleTag || 'de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1})
     : '—';
 }
 function formatMm(value) {
@@ -882,7 +882,7 @@ import {
   actualText as formatActual,
   assessmentText as formatAssessment,
   detailsText as formatDetails,
-} from './result-format.js?v=044d1e9cde1f';
+} from './result-format.js?v=611feea48cfa';
 
 function resultDiffers(primary, comparison) {
   return Boolean(comparison)

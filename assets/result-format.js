@@ -1,3 +1,5 @@
+import { localeTag, translate } from './assistant-i18n.js?v=52600712fa62';
+
 const STATUS_LABELS = {
   pass: 'erfüllt',
   fail: 'nicht erfüllt',
@@ -13,7 +15,7 @@ function hasNumericValue(value) {
 
 export function formatNumber(value) {
   return hasNumericValue(value)
-    ? Number(value).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    ? Number(value).toLocaleString(localeTag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
     : '—';
 }
 
@@ -24,7 +26,7 @@ function formulaText(item) {
 function measurementSymbol(item) {
   const formula = formulaText(item);
   const match = formula.match(/^\s*([A-Za-zαβγΣ][A-Za-z0-9_αβγΣ]*)\s*(?:≤|≥|<|>|=)/u);
-  return match?.[1] || 'Messwert';
+  return match?.[1] || translate('Messwert');
 }
 
 function comparisonOperator(item) {
@@ -50,7 +52,7 @@ function formatValue(value, unit) {
 }
 
 function lowerFirst(value) {
-  return value ? `${value.charAt(0).toLocaleLowerCase('de-DE')}${value.slice(1)}` : value;
+  return value ? `${value.charAt(0).toLocaleLowerCase(localeTag)}${value.slice(1)}` : value;
 }
 
 export function requirementText(item) {
@@ -69,7 +71,7 @@ export function actualText(item) {
   if (!item) return '—';
   const measured = item.measured_value;
   if (typeof measured === 'boolean') {
-    return `${item.name || 'Unregelmäßigkeit'} ${measured ? 'vorhanden' : 'nicht vorhanden'}`;
+    return `${translate(item.name || 'Unregelmäßigkeit')} ${translate(measured ? 'vorhanden' : 'nicht vorhanden')}`;
   }
   if (hasNumericValue(measured)) {
     return `${measurementSymbol(item)} = ${formatValue(measured, valueUnit(item))}`;
@@ -82,16 +84,17 @@ export function assessmentText(item) {
   if (!item) return '—';
   const required = item.required_quality || '—';
   const achieved = item.achieved_quality || null;
-  if (item.status === 'pass') return achieved ? `${required} erfüllt` : 'erfüllt';
+  if (item.status === 'pass') return translate(achieved ? `${required} erfüllt` : 'erfüllt');
   if (item.status === 'fail') {
-    if (achieved) return `${required} nicht erfüllt | ${achieved} erfüllt`;
-    return 'nicht zulässig | D nicht erfüllt';
+    const verdict = translate(achieved ? `${required} nicht erfüllt` : 'nicht zulässig');
+    const level = translate(achieved ? `${achieved} erfüllt` : 'D nicht erfüllt');
+    return `${verdict} | ${level}`;
   }
-  return STATUS_LABELS[item.status] || String(item.status || '—');
+  return translate(STATUS_LABELS[item.status] || String(item.status || '—'));
 }
 
 export function statusLabel(status) {
-  return STATUS_LABELS[status] || String(status || '—');
+  return translate(STATUS_LABELS[status] || String(status || '—'));
 }
 
 export function detailsText(item) {
