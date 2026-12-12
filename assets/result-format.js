@@ -1,4 +1,4 @@
-import { localeTag, translate } from './assistant-i18n.js?v=4d6a390b253d';
+import { localeTag, translate } from './assistant-i18n.js?v=972c50d6a698';
 
 const STATUS_LABELS = {
   pass: 'erfüllt',
